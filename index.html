@@ -362,7 +362,7 @@ function casesFromCSV(csv){
 
 // ---------- laptop display: a shelf of VHS tapes; the selected tape is pulled out, click it to play inside the screen ----------
 let playing=false, shelfEl=null, shTrack=null, shCards=[], player=null, plBox=null, shRail=null;
-let FILTER='ALL', VIS=[], REPS=1, curP=0, normTok=0;
+let FILTER='ALL', VIS=[], curP=0;
 const WS=40, GAP=3, WC=150;
 const PAL=[{bg:'#d9ccaa',fg:'#2b2620'},{bg:'#2a2620',fg:'#eadfc2'},{bg:'#1d4a3a',fg:'#e6dcc2'},{bg:'#8c2b1c',fg:'#f0dcc0'},{bg:'#2240a2',fg:'#e9e3cf'},{bg:'#d3c8b0',fg:'#2a2620'}];
 const pad2=n=>String(n).padStart(2,'0');
@@ -374,38 +374,32 @@ function makeTape(i,p){
   d.innerHTML='<div class="sp"><i class="art"></i><b class="tt"></b><u class="vh">VHS</u></div><div class="cvr"><small>A WAIL FILM</small><i class="cart"></i><u class="vh">VHS</u></div><span class="pb"></span>';
   d.querySelector('.tt').textContent=c.title; d.title=c.raw||c.title;
   const hq='url('+thumb(c,'hqdefault')+')'; d.querySelector('.art').style.backgroundImage=hq; d.querySelector('.cart').style.backgroundImage=hq;
-  d.onclick=()=>{ if(mode!=='case'||busy) return; if(+d.dataset.p===curP) playCase(+d.dataset.i); else swapTo(+d.dataset.i,+d.dataset.p); };
+  d.onclick=()=>{ if(mode!=='case'||busy) return; if(+d.dataset.p===curP) playCase(+d.dataset.i); else swapTo(+d.dataset.i); };
   return d;
 }
 function renderTrack(){
-  shTrack.textContent=''; shCards=[]; const M=VIS.length; if(!M) return;
-  REPS=Math.max(1,Math.ceil(10/M)); const total=M*(2*REPS+1);
-  for(let p=0;p<total;p++){ const t=makeTape(VIS[p%M],p); shTrack.appendChild(t); shCards.push(t); }
+  shTrack.textContent=''; shCards=[];
+  VIS.forEach((i,p)=>{ const t=makeTape(i,p); shTrack.appendChild(t); shCards.push(t); });
 }
-const xFor=p=>(shelfEl.clientWidth||718.6)/2-(p*(WS+GAP)+WC/2);
+// if the whole shelf fits on the screen it stays centred and only the chosen tape slides out;
+// otherwise the chosen tape is kept in the middle of the screen
+function xFor(p){
+  const W=shelfEl.clientWidth||718.6, M=VIS.length, total=(M-1)*(WS+GAP)+WC;
+  return (total+48<=W) ? (W-total)/2 : W/2-(p*(WS+GAP)+WC/2);
+}
 function setTabs(){ shelfEl.querySelectorAll('.s2-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===FILTER)); }
 function shelfSelect(i,absP,instant){
-  const M=VIS.length; if(!M||!shCards.length) return; const c=CASES[i], vp=VIS.indexOf(i); let p;
-  if(absP!=null) p=absP;
-  else{ const base=Math.floor(curP/M)*M; p=null; [-1,0,1].forEach(k=>{ const cand=base+k*M+vp; if(p==null||Math.abs(cand-curP)<Math.abs(p-curP)) p=cand; }); }
-  p=Math.min(Math.max(p,0),shCards.length-1); curP=p;
+  const M=VIS.length; if(!M||!shCards.length) return; const c=CASES[i], p=Math.max(0,VIS.indexOf(i)); curP=p;
   const nt=on=>{ shTrack.classList.toggle('nt',on); shCards.forEach(t=>t.classList.toggle('nt',on)); };
   if(instant) nt(true);
   shCards.forEach((t,k)=>t.classList.toggle('on',k===p));
   shTrack.style.transform='translateX('+xFor(p)+'px)';
   const cart=shCards[p].querySelector('.cart'), im=new Image(); im.onload=()=>{ if(im.naturalWidth>120) cart.style.backgroundImage='url('+im.src+')'; }; im.src=thumb(c,'maxresdefault');
   const t=shelfEl.querySelector('#s2T'), m=shelfEl.querySelector('#s2M');
-  t.textContent=c.raw||c.title; m.textContent=[c.cat,(c.meta||'').split(' · ')[0]].filter(Boolean).filter((x,k,a)=>a.indexOf(x)===k).join('   ·   ');
-  shelfEl.querySelector('#s2N').textContent=pad2(vp+1)+' / '+pad2(M);
+  t.textContent=c.raw||c.title; m.textContent=[c.cat,(c.meta||'').split(' \u00b7 ')[0]].filter(Boolean).filter((x,k,a)=>a.indexOf(x)===k).join('   \u00b7   ');
+  shelfEl.querySelector('#s2N').textContent=pad2(p+1)+' / '+pad2(M);
   if(instant){ void shTrack.offsetWidth; nt(false); }
   else if(!RM) [t,m].forEach(el=>el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:ease}));
-  // the shelf is endless: once things settle, silently re-centre on the middle copy
-  const tok=++normTok;
-  setTimeout(()=>{ if(tok!==normTok||!shCards.length) return;
-    if(curP<REPS*M||curP>=REPS*M+M){ const np=curP<REPS*M?curP+M:curP-M; nt(true);
-      shCards[curP].classList.remove('on'); shCards[np].classList.add('on'); curP=np; shTrack.style.transform='translateX('+xFor(np)+'px)';
-      const cart2=shCards[np].querySelector('.cart'); cart2.style.backgroundImage=cart.style.backgroundImage;
-      void shTrack.offsetWidth; nt(false); } },800);
 }
 function buildShelf(){
   if(shelfEl) return;
@@ -426,7 +420,7 @@ function buildShelf(){
 }
 function shelfInit(){            // every time the laptop is reached: all projects, first tape pulled out, shelf rises in
   FILTER='ALL'; recomputeVis(); renderTrack(); setTabs();
-  shelfSelect(0,REPS*VIS.length+0,true);
+  shelfSelect(0,null,true);
   const D=RM?0:1; shelfEl.style.opacity=1;
   if(!RM){ shRail.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:800*D,delay:150*D,easing:ease,fill:'backwards'});
     [...shelfEl.querySelectorAll('.s2-brand,.s2-tabs,.s2-cap,.s2-foot,.s2-arr')].forEach((el,k)=>el.animate([{opacity:0},{opacity:1}],{duration:600*D,delay:(250+k*60)*D,easing:ease,fill:'backwards'})); }
@@ -434,7 +428,7 @@ function shelfInit(){            // every time the laptop is reached: all projec
 async function applyFilter(f){
   if(busy||mode!=='case'||f===FILTER) return; busy=true; closePlayer(); FILTER=f; recomputeVis(); setTabs(); renderTrack();
   const ni=VIS.includes(idx)?idx:VIS[0], D=RM?0:1;
-  shelfSelect(ni,REPS*VIS.length+VIS.indexOf(ni),true);
+  shelfSelect(ni,null,true);
   if(!RM) shRail.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:500,easing:ease});
   if(ni!==idx){ await caseOut(); idx=ni; caseIn(ni,false); } else fillCase(idx);
   setTimeout(()=>busy=false,420*D);
