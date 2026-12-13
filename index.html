@@ -115,12 +115,16 @@ body.is-case .nav-case{opacity:1}
 .shelf .sh-foot{position:absolute;left:22px;right:22px;bottom:12px;display:flex;justify-content:space-between;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(234,243,238,.42)}
 .screen .player{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s;z-index:3}
 .screen .player.on{opacity:1;pointer-events:auto}
-.screen .player #plBox{position:absolute;inset:0}
+.screen .player #plBox{position:absolute;left:36px;right:36px;top:0;bottom:0}
+.screen .player .gt{position:absolute;top:0;bottom:0;width:36px;border:0;background:transparent;color:rgba(255,255,255,.5);font-size:24px;cursor:pointer;z-index:2;padding:0}
+.screen .player .gt:hover{color:#fff;background:rgba(255,255,255,.06)}
+.screen .player .gt.l{left:0}
+.screen .player .gt.r{right:0}
 .screen .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .screen .player .bk{position:absolute;left:12px;top:10px;z-index:2;height:26px;padding:0 12px;border-radius:99px;border:0;background:rgba(0,0,0,.7);color:#fff;font:700 10px "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .screen .player .bk:hover{background:#fff;color:#0d1f17}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
-.screen .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2}
+.screen .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
 .screen-hit{position:absolute;left:361.4px;top:117.2px;width:718.6px;height:451.1px;z-index:9;display:none;cursor:pointer}
 .screen-hit{display:none!important}
 /* watch-full-video pill + modal player */
@@ -339,8 +343,9 @@ function buildShelf(){
     shTrack.appendChild(d); shCards.push(d);
   });
   player=document.createElement('div'); player.className='player';
-  player.innerHTML='<button class="bk" id="plBk" type="button">&larr; back to shelf</button><div id="plBox"></div>';
+  player.innerHTML='<button class="bk" id="plBk" type="button">&larr; back to shelf</button><button class="gt l" id="plPrev" type="button" aria-label="Previous project">&#8249;</button><button class="gt r" id="plNext" type="button" aria-label="Next project">&#8250;</button><div id="plBox"></div>';
   plBox=player.querySelector('#plBox'); player.querySelector('#plBk').onclick=closePlayer;
+  player.querySelector('#plPrev').onclick=()=>switchCase(-1); player.querySelector('#plNext').onclick=()=>switchCase(1);
   screen.insertBefore(shelfEl,$('flash')); screen.insertBefore(player,$('flash'));
 }
 function shelfSelect(i){
@@ -556,20 +561,20 @@ async function toHero(){
 /* ---------- input ---------- */
 let wheelLock=0;
 addEventListener('wheel',e=>{
-  if(playing) return; e.preventDefault(); const now=Date.now(); if(now<wheelLock||Math.abs(e.deltaY)<18) return; wheelLock=now+900;
+  e.preventDefault(); const now=Date.now(); if(now<wheelLock||Math.abs(e.deltaY)<18) return; wheelLock=now+(mode==='case'?650:900);
   if(mode==='hero' && e.deltaY>0) toCase();
   else if(mode==='case') e.deltaY>0 ? switchCase(1) : switchCase(-1);
 },{passive:false});
 let ty=null,tx=null;
 addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{
-  if(playing){ ty=null; return; } if(ty==null) return; const dy=ty-e.changedTouches[0].clientY, dx=tx-e.changedTouches[0].clientX; ty=null;
+  if(ty==null) return; const dy=ty-e.changedTouches[0].clientY, dx=tx-e.changedTouches[0].clientX; ty=null;
   if(Math.max(Math.abs(dx),Math.abs(dy))<40) return;
   if(mode==='hero' && dy>0) return toCase();
   if(mode==='case'){ if(Math.abs(dx)>Math.abs(dy)) switchCase(dx>0?1:-1); else switchCase(dy>0?1:-1); }
 },{passive:true});
 addEventListener('keydown',e=>{
-  if(playing){ if(e.key==='Escape') closePlayer(); return; }
+  if(playing){ if(e.key==='Escape'){ closePlayer(); return; } if(e.key===' ') return; }
   if(['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); mode==='hero'?toCase():switchCase(1); }
   if(['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); if(mode==='case') switchCase(-1); }
   if(e.key==='ArrowRight' && mode==='case') switchCase(1);
