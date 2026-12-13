@@ -96,23 +96,6 @@ body.is-case .nav-case{opacity:1}
 /* screen videos sit on the laptop display inside the frame */
 .screen{position:absolute;left:361.4px;top:117.2px;width:718.6px;height:451.1px;z-index:8;overflow:hidden;border-radius:3px;background:#000;opacity:0}
 /* laptop display = designed page: a shelf of covers, click one to play it inside the screen */
-.screen .shelf{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 18%,#15271f 0%,#0a120f 72%);color:#eaf3ee;font-family:"Inter Tight",sans-serif;overflow:hidden;opacity:0}
-.shelf .sh-top{position:absolute;left:22px;right:22px;top:14px;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(234,243,238,.62)}
-.shelf .sh-top b{color:#8fe3bd;font-weight:800}
-.shelf .sh-line{position:absolute;left:22px;right:22px;top:36px;height:1px;background:rgba(255,255,255,.12)}
-.shelf .sh-track{position:absolute;left:0;top:52px;height:262px;display:flex;align-items:center;gap:26px;will-change:transform;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.shelf .cv2{position:relative;flex:none;height:206px;border-radius:5px;background:#16221c center/cover no-repeat;box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);cursor:pointer;opacity:.5;filter:saturate(.8) brightness(.8);transform:scale(.92);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s}
-.shelf .cv2.v{width:130px}
-.shelf .cv2.h{width:178px}
-.shelf .cv2:hover{opacity:.85}
-.shelf .cv2.on{opacity:1;filter:none;transform:scale(1.24);z-index:2;box-shadow:0 18px 36px rgba(0,0,0,.6),0 0 0 1px rgba(143,227,189,.55)}
-.shelf .cv2 .pb{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.93);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:opacity .35s,transform .35s}
-.shelf .cv2.on .pb{opacity:1;transform:scale(1)}
-.shelf .cv2 .pb::before{content:"";border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #0d1f17;margin-left:3px}
-.shelf .sh-cap{position:absolute;left:0;right:0;top:340px;text-align:center;padding:0 40px}
-.shelf .sh-cap .t{font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shelf .sh-cap .m{margin-top:6px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8fe3bd;min-height:12px}
-.shelf .sh-foot{position:absolute;left:22px;right:22px;bottom:12px;display:flex;justify-content:space-between;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(234,243,238,.42)}
 .screen .player{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s;z-index:3}
 .screen .player.on{opacity:1;pointer-events:auto}
 .screen .player #plBox{position:absolute;left:36px;right:36px;top:0;bottom:0}
@@ -127,6 +110,42 @@ body.is-case .nav-case{opacity:1}
 .screen .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
 .screen-hit{position:absolute;left:361.4px;top:117.2px;width:718.6px;height:451.1px;z-index:9;display:none;cursor:pointer}
 .screen-hit{display:none!important}
+/* laptop display = a shelf of VHS tapes (like the reference): spines side by side, the chosen tape is pulled out */
+.screen .s2{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 38%,#f1efe8 0%,#e3dfd4 100%);color:#1c1b19;font-family:"Playfair Display","Amiri",Georgia,serif;overflow:hidden;opacity:0}
+.s2 .s2-brand{position:absolute;top:9px;left:0;right:0;text-align:center;pointer-events:none}
+.s2 .s2-brand b{display:block;color:#2038a6;font-size:15px;font-weight:700;letter-spacing:.34em;text-indent:.34em}
+.s2 .s2-brand span{display:block;margin-top:3px;color:#2038a6;font:600 6.5px/1 "Inter Tight",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.s2 .s2-tabs{position:absolute;top:46px;left:0;right:0;display:flex;justify-content:center;z-index:5}
+.s2 .s2-tabs button{font:700 7.5px/1 "Inter Tight",sans-serif;padding:5px 11px;border:1px solid #1c1b19;margin-left:-1px;background:#f4f2ec;color:#1c1b19;cursor:pointer;white-space:nowrap}
+.s2 .s2-tabs button:hover{background:#e6e2d6}
+.s2 .s2-tabs button.on{background:#2038a6;border-color:#2038a6;color:#fff}
+.s2 .s2-rail{position:absolute;inset:0}
+.s2 .s2-track{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:flex-end;gap:3px;padding-bottom:99px;will-change:transform;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.s2 .tp{position:relative;flex:none;width:40px;height:232px;border-radius:3px;background:var(--bg);color:var(--fg);box-shadow:0 9px 14px rgba(40,30,10,.22),inset -4px 0 0 rgba(0,0,0,.28),inset 1px 0 0 rgba(255,255,255,.14);cursor:pointer;transform-origin:50% 100%;transition:width .65s cubic-bezier(.2,.8,.2,1),height .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1),background-color .45s,box-shadow .5s}
+.s2 .tp:hover:not(.on){transform:translateY(-8px)}
+.s2 .tp .sp,.s2 .tp .cvr{position:absolute;inset:0;border-radius:3px;overflow:hidden;transition:opacity .35s}
+.s2 .tp .cvr{opacity:0;pointer-events:none}
+.s2 .tp .art{position:absolute;left:3px;right:7px;top:3px;height:72px;background:center/cover no-repeat;filter:saturate(.8) contrast(1.05);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.s2 .tp .tt{position:absolute;left:50%;top:82px;max-height:122px;margin-left:-8px;writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:14px;line-height:16px;letter-spacing:.04em;text-transform:uppercase}
+.s2 .tp .vh{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:700 6.5px/1 "Inter Tight",sans-serif;letter-spacing:.08em;padding:2px 3px;border:1px solid currentColor;border-radius:2px;text-decoration:none;opacity:.85}
+.s2 .tp.on{width:150px;height:262px;transform:translateY(-6px) rotate(2.4deg);z-index:3;background:#e9e0c6;box-shadow:0 24px 30px rgba(40,30,10,.34),inset 0 0 0 1px rgba(0,0,0,.2)}
+.s2 .tp.on .sp{opacity:0}
+.s2 .tp.on .cvr{opacity:1}
+.s2 .cvr small{position:absolute;top:10px;left:0;right:0;text-align:center;font:600 6.5px/1 "Inter Tight",sans-serif;letter-spacing:.24em;color:#243a9b}
+.s2 .cvr .cart{position:absolute;left:11px;right:11px;top:26px;bottom:34px;background:center/cover no-repeat;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+.s2 .cvr .vh{left:auto;right:12px;transform:none;bottom:11px;color:#243a9b}
+.s2 .tp .pb{position:absolute;left:-14px;bottom:-14px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #1c1b19,0 4px 8px rgba(0,0,0,.25);display:none;place-items:center;z-index:4}
+.s2 .tp.on .pb{display:grid}
+.s2 .tp .pb::before{content:"";border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent #2038a6;margin-left:2px}
+.s2 .s2-cap{position:absolute;left:0;right:0;top:358px;text-align:center;padding:0 60px;pointer-events:none}
+.s2 .s2-cap .t{font-weight:500;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s2 .s2-cap .m{margin-top:5px;font:600 6.5px/1 "Inter Tight",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#2038a6;min-height:8px}
+.s2 .s2-arr{position:absolute;top:366px;width:30px;height:24px;border:0;background:none;color:#1c1b19;font-size:15px;line-height:1;cursor:pointer;z-index:5;padding:0}
+.s2 .s2-arr:hover{color:#2038a6}
+.s2 .s2-arr.l{left:12px}
+.s2 .s2-arr.r{right:12px}
+.s2 .s2-foot{position:absolute;left:20px;right:20px;bottom:11px;display:flex;justify-content:space-between;font:600 6.5px/1 "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(28,27,25,.62);pointer-events:none}
+.s2 .nt,.s2 .nt *{transition:none!important}
 /* contact card: the lanyard badge comes down to the middle of the page and grows */
 .cbov{position:fixed;inset:0;z-index:60;display:none;background:rgba(3,14,10,0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:background .5s,backdrop-filter .5s,-webkit-backdrop-filter .5s}
 .cbov.on{background:rgba(3,14,10,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -209,6 +228,8 @@ body.is-case .nav-case{opacity:1}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="stage" id="stage">
@@ -333,50 +354,92 @@ function casesFromCSV(csv){
     const base=[client||role, cat, sw.split(/[,/·|]/)[0].trim()].filter(Boolean);
     if(base.length<3) base.push(vertical?'9:16':'16:9'); while(base.length<3) base.push('');
     const short=desc.length>150?desc.slice(0,147).replace(/\s+\S*$/,'')+'…':desc;
-    out.push({id,url,cat,title:title.toUpperCase(),r:base.slice(0,3).map(x=>x.toUpperCase()),k:'// '+title.toLowerCase(),d:short?('— '+short):'',vertical,meta:[client,role,sw].filter(Boolean).join(' · ')});
+    out.push({id,url,cat,raw:title,title:title.toUpperCase(),r:base.slice(0,3).map(x=>x.toUpperCase()),k:'// '+title.toLowerCase(),d:short?('— '+short):'',vertical,meta:[client,role,sw].filter(Boolean).join(' · ')});
   });
   return out;
 }
 /*SHEET-LOGIC-END*/
 
-// ---------- laptop display: a shelf of covers; the selected cover = current case; click it to play inside the screen ----------
-let playing=false, shelfEl=null, shTrack=null, shCards=[], shSel=-1, player=null, plBox=null;
+// ---------- laptop display: a shelf of VHS tapes; the selected tape is pulled out, click it to play inside the screen ----------
+let playing=false, shelfEl=null, shTrack=null, shCards=[], player=null, plBox=null, shRail=null;
+let FILTER='ALL', VIS=[], REPS=1, curP=0, normTok=0;
+const WS=40, GAP=3, WC=150;
+const PAL=[{bg:'#d9ccaa',fg:'#2b2620'},{bg:'#2a2620',fg:'#eadfc2'},{bg:'#1d4a3a',fg:'#e6dcc2'},{bg:'#8c2b1c',fg:'#f0dcc0'},{bg:'#2240a2',fg:'#e9e3cf'},{bg:'#d3c8b0',fg:'#2a2620'}];
 const pad2=n=>String(n).padStart(2,'0');
+const thumb=(c,q)=>'https://img.youtube.com/vi/'+c.id+'/'+q+'.jpg';
+function recomputeVis(){ VIS=[]; CASES.forEach((c,i)=>{ if(FILTER==='ALL'||(c.cat||'').toUpperCase()===FILTER) VIS.push(i); }); }
+function makeTape(i,p){
+  const c=CASES[i], pal=PAL[i%PAL.length], d=document.createElement('div');
+  d.className='tp'; d.dataset.i=i; d.dataset.p=p; d.style.setProperty('--bg',pal.bg); d.style.setProperty('--fg',pal.fg);
+  d.innerHTML='<div class="sp"><i class="art"></i><b class="tt"></b><u class="vh">VHS</u></div><div class="cvr"><small>A WAIL FILM</small><i class="cart"></i><u class="vh">VHS</u></div><span class="pb"></span>';
+  d.querySelector('.tt').textContent=c.title; d.title=c.raw||c.title;
+  const hq='url('+thumb(c,'hqdefault')+')'; d.querySelector('.art').style.backgroundImage=hq; d.querySelector('.cart').style.backgroundImage=hq;
+  d.onclick=()=>{ if(mode!=='case'||busy) return; if(+d.dataset.p===curP) playCase(+d.dataset.i); else swapTo(+d.dataset.i,+d.dataset.p); };
+  return d;
+}
+function renderTrack(){
+  shTrack.textContent=''; shCards=[]; const M=VIS.length; if(!M) return;
+  REPS=Math.max(1,Math.ceil(10/M)); const total=M*(2*REPS+1);
+  for(let p=0;p<total;p++){ const t=makeTape(VIS[p%M],p); shTrack.appendChild(t); shCards.push(t); }
+}
+const xFor=p=>(shelfEl.clientWidth||718.6)/2-(p*(WS+GAP)+WC/2);
+function setTabs(){ shelfEl.querySelectorAll('.s2-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===FILTER)); }
+function shelfSelect(i,absP,instant){
+  const M=VIS.length; if(!M||!shCards.length) return; const c=CASES[i], vp=VIS.indexOf(i); let p;
+  if(absP!=null) p=absP;
+  else{ const base=Math.floor(curP/M)*M; p=null; [-1,0,1].forEach(k=>{ const cand=base+k*M+vp; if(p==null||Math.abs(cand-curP)<Math.abs(p-curP)) p=cand; }); }
+  p=Math.min(Math.max(p,0),shCards.length-1); curP=p;
+  const nt=on=>{ shTrack.classList.toggle('nt',on); shCards.forEach(t=>t.classList.toggle('nt',on)); };
+  if(instant) nt(true);
+  shCards.forEach((t,k)=>t.classList.toggle('on',k===p));
+  shTrack.style.transform='translateX('+xFor(p)+'px)';
+  const cart=shCards[p].querySelector('.cart'), im=new Image(); im.onload=()=>{ if(im.naturalWidth>120) cart.style.backgroundImage='url('+im.src+')'; }; im.src=thumb(c,'maxresdefault');
+  const t=shelfEl.querySelector('#s2T'), m=shelfEl.querySelector('#s2M');
+  t.textContent=c.raw||c.title; m.textContent=[c.cat,(c.meta||'').split(' · ')[0]].filter(Boolean).filter((x,k,a)=>a.indexOf(x)===k).join('   ·   ');
+  shelfEl.querySelector('#s2N').textContent=pad2(vp+1)+' / '+pad2(M);
+  if(instant){ void shTrack.offsetWidth; nt(false); }
+  else if(!RM) [t,m].forEach(el=>el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:ease}));
+  // the shelf is endless: once things settle, silently re-centre on the middle copy
+  const tok=++normTok;
+  setTimeout(()=>{ if(tok!==normTok||!shCards.length) return;
+    if(curP<REPS*M||curP>=REPS*M+M){ const np=curP<REPS*M?curP+M:curP-M; nt(true);
+      shCards[curP].classList.remove('on'); shCards[np].classList.add('on'); curP=np; shTrack.style.transform='translateX('+xFor(np)+'px)';
+      const cart2=shCards[np].querySelector('.cart'); cart2.style.backgroundImage=cart.style.backgroundImage;
+      void shTrack.offsetWidth; nt(false); } },800);
+}
 function buildShelf(){
   if(shelfEl) return;
-  shelfEl=document.createElement('div'); shelfEl.className='shelf';
-  shelfEl.innerHTML='<div class="sh-top"><span><b>WAIL</b>&nbsp; / &nbsp;selected work</span><span id="shNum"></span></div><div class="sh-line"></div><div class="sh-track" id="shTrack"></div><div class="sh-cap"><div class="t" id="shT" dir="auto"></div><div class="m" id="shM" dir="auto"></div></div><div class="sh-foot"><span>click the cover to play</span><span>&larr; &nbsp;&rarr;</span></div>';
-  shTrack=shelfEl.querySelector('#shTrack');
-  CASES.forEach((c,i)=>{
-    const d=document.createElement('div'); d.className='cv2 '+(c.vertical?'v':'h'); d.title=c.title;
-    const maxres='https://img.youtube.com/vi/'+c.id+'/maxresdefault.jpg', hq='https://img.youtube.com/vi/'+c.id+'/hqdefault.jpg';
-    d.style.backgroundImage='url('+hq+')';
-    const im=new Image(); im.onload=()=>{ if(im.naturalWidth>120) d.style.backgroundImage='url('+maxres+')'; }; im.src=maxres;
-    const pb=document.createElement('span'); pb.className='pb'; d.appendChild(pb);
-    d.onclick=()=>{ if(mode!=='case'||busy) return; if(i===shSel) playCase(i); else swapTo(i); };
-    shTrack.appendChild(d); shCards.push(d);
-  });
+  shelfEl=document.createElement('div'); shelfEl.className='s2';
+  shelfEl.innerHTML='<div class="s2-brand"><b>WAIL</b><span>video editor &middot; motion designer</span></div><div class="s2-tabs"></div><div class="s2-rail"><div class="s2-track"></div></div><div class="s2-cap"><div class="t" id="s2T" dir="auto"></div><div class="m" id="s2M" dir="auto"></div></div><button class="s2-arr l" type="button" aria-label="Previous">&larr;</button><button class="s2-arr r" type="button" aria-label="Next">&rarr;</button><div class="s2-foot"><span>&copy; WAIL. all rights reserved.</span><span id="s2N"></span></div>';
+  shTrack=shelfEl.querySelector('.s2-track'); shRail=shelfEl.querySelector('.s2-rail');
+  // category tabs (most frequent categories first)
+  const freq={}; CASES.forEach(c=>{ const k=(c.cat||'').toUpperCase(); if(k) freq[k]=(freq[k]||0)+1; });
+  const cats=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,5), tabs=shelfEl.querySelector('.s2-tabs');
+  if(cats.length>1) ['ALL'].concat(cats).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.dataset.f=k; b.textContent=k==='ALL'?'ALL / \u0627\u0644\u0643\u0644':k; b.onclick=()=>applyFilter(k); tabs.appendChild(b); });
+  shelfEl.querySelector('.s2-arr.l').onclick=()=>shelfStep(-1); shelfEl.querySelector('.s2-arr.r').onclick=()=>shelfStep(1);
   player=document.createElement('div'); player.className='player';
   player.innerHTML='<button class="bk" id="plBk" type="button">&larr; back to shelf</button><button class="gt l" id="plPrev" type="button" aria-label="Previous project">&#8249;</button><button class="gt r" id="plNext" type="button" aria-label="Next project">&#8250;</button><div id="plBox"></div>';
   plBox=player.querySelector('#plBox'); player.querySelector('#plBk').onclick=closePlayer;
   player.querySelector('#plPrev').onclick=()=>switchCase(-1); player.querySelector('#plNext').onclick=()=>switchCase(1);
   screen.insertBefore(shelfEl,$('flash')); screen.insertBefore(player,$('flash'));
+  recomputeVis(); renderTrack(); setTabs();
 }
-function shelfSelect(i){
-  if(!shelfEl) return; shSel=i; const c=CASES[i];
-  shCards.forEach((d,j)=>d.classList.toggle('on',j===i));
-  const d=shCards[i], w=shelfEl.clientWidth||718.6;
-  shTrack.style.transform='translateX('+(w/2-(d.offsetLeft+d.offsetWidth/2))+'px)';
-  const t=shelfEl.querySelector('#shT'), m=shelfEl.querySelector('#shM');
-  t.textContent=c.title; m.textContent=[c.cat,(c.meta||'').split(' · ')[0]].filter(Boolean).filter((x,k,a)=>a.indexOf(x)===k).join('   ·   ');
-  shelfEl.querySelector('#shNum').textContent=pad2(i+1)+' / '+pad2(CASES.length);
-  if(!RM) [t,m].forEach(el=>el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420,easing:ease}));
-}
-function shelfEnter(){
+function shelfInit(){            // every time the laptop is reached: all projects, first tape pulled out, shelf rises in
+  FILTER='ALL'; recomputeVis(); renderTrack(); setTabs();
+  shelfSelect(0,REPS*VIS.length+0,true);
   const D=RM?0:1; shelfEl.style.opacity=1;
-  if(!RM){ shTrack.animate([{opacity:0},{opacity:1}],{duration:800*D,delay:150*D,easing:ease,fill:'backwards'});
-    [...shelfEl.querySelectorAll('.sh-top,.sh-cap,.sh-foot')].forEach((el,k)=>el.animate([{opacity:0},{opacity:1}],{duration:600*D,delay:(250+k*80)*D,easing:ease,fill:'backwards'})); }
+  if(!RM){ shRail.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:800*D,delay:150*D,easing:ease,fill:'backwards'});
+    [...shelfEl.querySelectorAll('.s2-brand,.s2-tabs,.s2-cap,.s2-foot,.s2-arr')].forEach((el,k)=>el.animate([{opacity:0},{opacity:1}],{duration:600*D,delay:(250+k*60)*D,easing:ease,fill:'backwards'})); }
 }
+async function applyFilter(f){
+  if(busy||mode!=='case'||f===FILTER) return; busy=true; closePlayer(); FILTER=f; recomputeVis(); setTabs(); renderTrack();
+  const ni=VIS.includes(idx)?idx:VIS[0], D=RM?0:1;
+  shelfSelect(ni,REPS*VIS.length+VIS.indexOf(ni),true);
+  if(!RM) shRail.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:500,easing:ease});
+  if(ni!==idx){ await caseOut(); idx=ni; caseIn(ni,false); } else fillCase(idx);
+  setTimeout(()=>busy=false,420*D);
+}
+function shelfStep(dir){ if(busy||mode!=='case'||!VIS.length) return; const np=(VIS.indexOf(idx)+dir+VIS.length)%VIS.length; swapTo(VIS[np]); }
 function playCase(i){
   const c=CASES[i]; if(!c||playing||!player) return; playing=true;
   const f=document.createElement('iframe');
@@ -461,8 +524,9 @@ function fillCase(i){
   t.style.fontSize=''; const box=t.parentElement, cs=getComputedStyle(box), avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   if(avail>0 && t.scrollWidth>avail) t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*avail/t.scrollWidth*0.98)+'px';
   $('dKey').textContent=c.k; $('dText').textContent=c.d; $('dText').style.display=c.d?'':'none';
-  $('dNum').textContent=String(i+1).padStart(2,'0')+' / '+String(CASES.length).padStart(2,'0');
-  $('prev').classList.toggle('dim', i===0);
+  const vp=Math.max(0,VIS.indexOf(i));
+  $('dNum').textContent=String(vp+1).padStart(2,'0')+' / '+String(VIS.length||CASES.length).padStart(2,'0');
+  $('prev').classList.toggle('dim', vp===0);
   if(isMobile() && mode==='case') refit();
 }
 let refitT=0;
@@ -485,13 +549,13 @@ function caseOut(){
 }
 async function switchCase(dir){
   if(busy||mode!=='case') return;
-  const ni=idx+dir; if(ni<0) return toHero(); if(ni>=CASES.length) { return swapTo(0); }
-  swapTo(ni);
+  const np=VIS.indexOf(idx)+dir; if(np<0) return toHero(); if(np>=VIS.length) return swapTo(VIS[0]);
+  swapTo(VIS[np]);
 }
-async function swapTo(ni){
+async function swapTo(ni,absP){
   busy=true; const D=RM?0:1;
   closePlayer();
-  shelfSelect(ni);                                  // covers slide right away
+  shelfSelect(ni,absP);                                  // covers slide right away
   await caseOut();
   idx=ni;
   $('flash').animate([{opacity:0},{opacity:.18},{opacity:0}],{duration:420*D});
@@ -553,7 +617,7 @@ function arriveCase(){
   const D=RM?0:1;
   screen.style.opacity=1;
   $('flash').animate([{opacity:0},{opacity:.55},{opacity:0}],{duration:600*D,easing:'ease-out'});
-  shelfSelect(0); shelfEnter(); caseIn(0,true);
+  shelfInit(); caseIn(0,true);
   setTimeout(()=>{busy=false; frame.classList.remove('glide');}, 700*D);
 }
 async function toHero(){
